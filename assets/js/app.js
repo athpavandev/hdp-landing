@@ -14,7 +14,7 @@
   'use strict';
 
   var CONFIG = {
-    NEETOCAL_URL: 'https://admissions.ashathehope.in/international-doctorate?isSidebarAndCoverImgHidden=true',
+    NEETOCAL_URL: 'https://admissions.ashathehope.in/international-doctorate',
     WHATSAPP_URL: 'https://wa.me/918660371460',
     DEADLINE: '2027-06-30T23:59:59+05:30',
     COHORT: 'July 2027',
