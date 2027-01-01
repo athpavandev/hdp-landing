@@ -1087,9 +1087,9 @@ hr{border:0;height:1px;background:var(--line);margin:0}
   background:linear-gradient(180deg,rgba(6,22,37,.28),rgba(6,22,37,.58));
 }
 .announce::after{
-  content:"";position:absolute;top:-25%;bottom:-25%;left:-40%;width:30%;z-index:0;pointer-events:none;
+  content:"";position:absolute;top:-25%;bottom:-25%;left:0;width:30%;z-index:0;pointer-events:none;
   background:linear-gradient(100deg,transparent,rgba(255,255,255,.10) 50%,transparent);
-  transform:skewX(-20deg);
+  transform:translateX(-140%) skewX(-20deg);
   animation:announceSheen 7.5s cubic-bezier(.3,.6,.2,1) infinite;
 }
 @keyframes announceAurora{
@@ -1097,8 +1097,8 @@ hr{border:0;height:1px;background:var(--line);margin:0}
   100%{transform:translate3d(5%,0,0) scale(1.1)}
 }
 @keyframes announceSheen{
-  0%,12%{left:-40%}
-  55%,100%{left:130%}
+  0%,12%{transform:translateX(-140%) skewX(-20deg)}
+  55%,100%{transform:translateX(470%) skewX(-20deg)}
 }
 @keyframes announceShimmer{to{background-position:-220% 0}}
 @keyframes pulseWarm{
@@ -1884,3 +1884,26 @@ hr{border:0;height:1px;background:var(--line);margin:0}
 .eyebrow .om svg{width:16px;height:16px}
 .hero-badge .om-chip svg{width:16px;height:16px}
 .quote-avatar svg{width:20px;height:20px}
+
+/* ---------- Pause decorative animation offscreen (all viewports) ---------- */
+.announce.is-offscreen .announce-aurora,
+.announce.is-offscreen::after,
+.announce.is-offscreen .announce-cohort,
+.announce.is-offscreen .announce-pulse,
+.hero.is-offscreen .float-card,
+.hero.is-offscreen .seal-ring{animation-play-state:paused}
+
+/* ---------- Mobile performance: blur-free chrome + compositor-only motion ---------- */
+@media (max-width:759px){
+body::before{display:none}
+.site-header{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(6,25,42,.97)}
+.site-header.is-scrolled{background:#051422}
+.mobile-cta{-webkit-backdrop-filter:none;backdrop-filter:none;background:#fff}
+.announce-aurora{filter:none;animation-duration:20s}
+.announce::after{display:none}
+.announce-cohort,.announce-pulse{animation:none}
+.announce-live,.hero-frame-tag,.hero-count,.float-card,.outcome-card,.video-badge,.hero-badge,.meta-chip,.btn-ghost,.countdown--inline,.quiz-panel,.lightbox,.lb-btn{-webkit-backdrop-filter:none;backdrop-filter:none}
+.logo-marquee{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;-webkit-mask-image:none;mask-image:none}
+.logo-marquee::-webkit-scrollbar{display:none}
+.logo-track{animation:none;width:max-content}
+}
